@@ -25,4 +25,4 @@ roles:
   - name: jo5huajohn.pocket-id
     src: https://github.com/jo5huajohn/ansible-role-pocket-id.git
     scm: git
-    version: 1.0.0
+    version: 2.0.0
