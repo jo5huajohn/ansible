@@ -20,11 +20,11 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
           cache: pip
 
       - name: Install Ansible and ansible-lint
-        run: python -m pip install ansible-core ansible-lint
+        run: python -m pip install -r requirements.txt
 
       # .ansible-lint sets `offline: true`, so dependencies must be installed explicitly
       - name: Install Galaxy roles and collections
