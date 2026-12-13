@@ -1,0 +1,6 @@
+# This file contains ignores rule violations for ansible-lint
+roles/immich/files/docker-compose.yml yaml[line-length] skip
+roles/immich/tests/test.yml name[play] skip
+roles/immich/tests/test.yml yaml[comments] skip
+roles/traefik/tests/test.yml name[play] skip
+site.yaml no-changed-when skip
