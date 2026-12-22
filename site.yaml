@@ -91,36 +91,19 @@
         restart_policy: unless-stopped
         ports: 3000:3000
 
-- name: Install Traefik.
+- name: Install Traefik
   hosts: traefik
   tasks:
-    - name: Create Traefik directory.
-      ansible.builtin.file:
-        path: "{{ traefik_dir }}"
-        state: directory
-        mode: '0770'
-
-    - name: Create Traefik env file from template.
-      ansible.builtin.template:
-        src: templates/traefik/traefik.env.j2
-        dest: "{{ traefik_dir }}/traefik.env"
-        mode: '0640'
-
-    - name: Copy Traefik static config.
-      ansible.builtin.template:
-        src: templates/traefik/traefik.yaml.j2
-        dest: "{{ traefik_dir }}/traefik.yaml"
-        mode: '0640'
+    - name: Install Traefik.
+      ansible.builtin.include_role:
+        name: traefik
 
     - name: Copy Traefik dynamic config.
       ansible.builtin.copy:
         src: files/traefik/dynamic/
         dest: "{{ traefik_dir }}/dynamic/"
-        mode: '0770'
+        mode: '0750'
 
-    - name: Install Traefik.
-      ansible.builtin.include_role:
-        name: traefik
 
 - name: Install Pocket ID.
   hosts: pocket-id
