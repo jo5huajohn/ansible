@@ -94,16 +94,15 @@
 - name: Install Traefik
   hosts: traefik
   tasks:
-    - name: Install Traefik.
+    - name: Install Traefik
       ansible.builtin.include_role:
-        name: traefik
+        name: jo5huajohn.traefik
 
-    - name: Copy Traefik dynamic config.
+    - name: Copy Traefik dynamic config
       ansible.builtin.copy:
         src: files/traefik/dynamic/
         dest: "{{ traefik_dir }}/dynamic/"
         mode: '0750'
-
 
 - name: Install Pocket ID.
   hosts: pocket-id
