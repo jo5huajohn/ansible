@@ -21,11 +21,11 @@ prod:
           ansible_host: pocket-id.lan
         traefik:
           ansible_host: traefik.lan
+        vault:
+          ansible_host: vault
+          ansible_user: aniseed
+          ansible_ssh_private_key_file: /root/.ssh/aniseed
     vms:
       hosts:
         immich:
           ansible_host: ubuntu.lan
-        microfridge:
-          ansible_host: microfridge
-          ansible_user: aniseed
-          ansible_ssh_private_key_file: /root/.ssh/aniseed
