@@ -278,3 +278,10 @@
         bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
       args:
         executable: /bin/bash
+
+- name: Install Calibre-Web
+  hosts: calibre
+  tasks:
+    - name: Install Calibre-Web
+      ansible.builtin.include_role:
+        name: calibre_web
