@@ -1,19 +1,28 @@
 ---
 collections:
-  - name: ansible.posix
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
     version: 2.1.0
-  - name: community.docker
+  - name: https://github.com/ansible-collections/community.docker.git
+    type: git
     version: 4.8.2
-  - name: community.general
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
     version: 11.4.1
+  # Dependency of community.docker
+  - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: 1.1.5
 
 roles:
   - name: geerlingguy.docker
+    src: https://github.com/geerlingguy/ansible-role-docker.git
+    scm: git
     version: 7.8.0
   - name: geerlingguy.pip
+    src: https://github.com/geerlingguy/ansible-role-pip.git
+    scm: git
     version: 3.1.1
-  - name: paperless_ngx.paperless_ngx
-    version: 4.1.0
   - name: jo5huajohn.actual-budget
     src: https://github.com/jo5huajohn/ansible-role-actual-budget.git
     scm: git
