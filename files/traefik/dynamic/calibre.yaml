@@ -1,0 +1,16 @@
+http:
+  routers:
+    calibre:
+      entryPoints:
+        - websecure
+      rule: "Host(`calibre.lab42.me`)"
+      tls:
+        certResolver: cf-resolver
+      service: calibre-service
+
+  services:
+    calibre-service:
+      loadBalancer:
+        servers:
+          - url: "http://calibre.lan:8083"
+        passHostHeader: true
