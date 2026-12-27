@@ -1,0 +1,34 @@
+---
+- name: Setup servers
+  hosts: prod
+  become: true
+  tasks:
+    - name: Update apt cache and upgrade all packages
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: full
+
+    - name: Install Docker
+      ansible.builtin.include_role:
+        name: geerlingguy.docker
+
+    - name: Install resolvconf on Debian 12+
+      ansible.builtin.apt:
+        name: resolvconf
+        state: present
+      when:
+        - ansible_facts['os_family'] == 'Debian'
+        - ansible_facts['distribution_major_version'] | int >= 12
+      notify: Restart Debian 12+ servers
+  handlers:
+    - name: Restart Debian 12+ servers
+      ansible.builtin.reboot:
+        reboot_timeout: 600
+        msg: "Reboot to propagate Proxmox host DNS settings to resolvconf."
+
+- name: Install Pocket ID
+  hosts: pocket-id
+  tasks:
+    - name: Install Pocket ID using role
+      ansible.builtin.include_role:
+        name: jo5huajohn.pocket-id
