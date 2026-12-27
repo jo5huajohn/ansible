@@ -5,12 +5,6 @@ on:
   pull_request:
     branches:
       - main
-    paths:
-      - "**/*.yml"
-      - "**/*.yaml"
-      - "!**/.github/workflows/ansible-lint.yaml"
-      - ".ansible-lint"
-      - "requirements.txt"
 
 permissions:
   contents: read
