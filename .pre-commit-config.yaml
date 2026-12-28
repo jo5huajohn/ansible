@@ -20,3 +20,17 @@ repos:
         files: \.ya?ml$
         always_run: false
         pass_filenames: true
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: vault-encrypted-vars
+        name: Check that *_vars files are encrypted with ansible-vault
+        language: pygrep
+        entry: ^\$ANSIBLE_VAULT;
+        args: [--negate]
+        files: ^inventory/.*_vars\.ya?ml$
