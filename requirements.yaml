@@ -22,7 +22,7 @@ roles:
   - name: geerlingguy.pip
     src: https://github.com/geerlingguy/ansible-role-pip.git
     scm: git
-    version: 3.1.1
+    version: 3.1.2
   - name: jo5huajohn.actual-budget
     src: https://github.com/jo5huajohn/ansible-role-actual-budget.git
     scm: git
