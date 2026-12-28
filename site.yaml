@@ -108,7 +108,6 @@
       loop:
         - "{{ opencloud_config_dir }}"
         - "{{ opencloud_data_dir }}"
-        - "{{ radicale_data_dir }}"
 
     - name: Copy OpenCloud directory.
       ansible.builtin.copy:
@@ -133,7 +132,6 @@
         files:
           - docker-compose.yml
           - external-proxy/opencloud-exposed.yml
-          - radicale/radicale.yml
           - idm/external-idp.yml
         env_files:
           - .env
