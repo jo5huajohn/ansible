@@ -74,19 +74,27 @@
         dest: "{{ traefik_dir }}/dynamic/"
         mode: '0750'
 
-- name: Install immich
+- name: Install Immich
   hosts: immich
+  become: true
   tasks:
-      # See https://github.com/jemalloc/jemalloc/issues/1328
-    - name: Enable memory overcommit workaround for immich_redis
-      ansible.posix.sysctl:
-        name: vm.overcommit_memory
-        value: 1
-      become: true
+    - name: Format disk to ext4
+      community.general.filesystem:
+        fstype: ext4
+        dev: /dev/sdb
+      when: disk_format_required | default(true)
 
-    - name: Install immich
+    - name: Mount the disk
+      ansible.posix.mount:
+        path: "{{ immich_upload_location }}"
+        src: /dev/sdb
+        fstype: ext4
+        opts: defaults
+        state: mounted
+
+    - name: Install Immich
       ansible.builtin.include_role:
-        name: immich
+        name: jo5huajohn.immich
 
 - name: Install Mealie.
   hosts: mealie

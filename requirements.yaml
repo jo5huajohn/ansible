@@ -27,6 +27,10 @@ roles:
     src: https://github.com/jo5huajohn/ansible-role-actual-budget.git
     scm: git
     version: 0.1.0
+  - name: jo5huajohn.immich
+    src: https://github.com/jo5huajohn/ansible-role-immich.git
+    scm: git
+    version: v1.0.0
   - name: jo5huajohn.mealie
     src: https://github.com/jo5huajohn/ansible-role-mealie.git
     scm: git
