@@ -187,4 +187,4 @@
   tasks:
     - name: Install Calibre-Web
       ansible.builtin.include_role:
-        name: calibre_web
+        name: jo5huajohn.calibre-web
