@@ -18,7 +18,7 @@ roles:
   - name: geerlingguy.docker
     src: https://github.com/geerlingguy/ansible-role-docker.git
     scm: git
-    version: 7.9.0
+    version: 8.0.1
   - name: geerlingguy.pip
     src: https://github.com/geerlingguy/ansible-role-pip.git
     scm: git
