@@ -2,5 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "enabledManagers": ["ansible-galaxy"],
-  "prHourlyLimit": 0
+  "prHourlyLimit": 0,
+  "packageRules": [
+    {
+      "description": "Collections use full GitHub URLs, which the github-tags lookup does not accept",
+      "matchDatasources": ["github-tags"],
+      "matchPackageNames": ["https://github.com/**"],
+      "overrideDatasource": "git-tags"
+    }
+  ]
 }
